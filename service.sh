@@ -1,5 +1,7 @@
 #!/system/bin/sh
 
+#See the LICENSE file for license terms.
+
 MODDIR=${0%/*}
 DESZRAM_FILE=$($MODDIR/desired_zram_size_GB.txt)
 
