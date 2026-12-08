@@ -1,0 +1,6 @@
+id=SYDZramS
+name=Set Your Desired Zram Size
+version=1
+versionCode=1
+author=Rovarcore
+description=This module allow Zram resizing, to do so, you can simply use action button to set your size!
