@@ -2,7 +2,7 @@
 
 #See the LICENSE file for license terms.
 
-exec 2>>/data/local/tmp/zram-action.log
+exec 2>>/data/local/tmp/SYDZramS-action.log
 set -x
 
 MODDIR=${0%/*}

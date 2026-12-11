@@ -2,18 +2,23 @@
 
 #See the LICENSE file for license terms.
 
-MODDIR=${0%/*}
-DESZRAM_FILE=$($MODDIR/desired_zram_size_GB.txt)
-
-if [ -f "$DESZRAM_FILE" && "$(cat $MODDIR/desired_zram_size_GB.txt)" != "" ]; then
-
-DESIRED_SIZE_IN_GB=$(cat $MODDIR/desired_zram_size_GB.txt)
-NEW_SIZE=$(echo "scale=0; ($DESIRED_SIZE_IN_GB  * 1073741824) / 1" | bc)
+exec 2>>/data/local/tmp/SYDZramS-service.log
+set -x
 
 # Wait until Android finishes booting
 while [ "$(getprop sys.boot_completed)" != "1" ]; do
     sleep 1
 done
+
+MODDIR=${0%/*}
+DESZRAM_FILE="$MODDIR/desired_zram_size_GB.txt"
+
+if [ -f "$DESZRAM_FILE" ] && [ "$(cat $DESZRAM_FILE)" != "" ]; then
+
+DESIRED_SIZE_IN_GB=$(cat $MODDIR/desired_zram_size_GB.txt)
+NEW_SIZE=$(echo "scale=0; ($DESIRED_SIZE_IN_GB  * 1073741824) / 1" | bc)
+
+
 
 # Short delay so OEM boot scripts finish
 sleep 2
