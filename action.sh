@@ -30,7 +30,7 @@ printf "Press ${YELLOW}VOL_DOWN${RESET} to increase amount by 0.5 GB\n"
 echo ""
 echo "Which is the size you want to assign to zram?"
 echo ""
-printf "Actual choice = ${GREEN}%d GB${RESET}\n" "$COUNTER"
+printf "Actual choice = ${GREEN}%s GB${RESET}\n" "$COUNTER"
 
 EVENT=$(timeout 20s getevent -qlc 1 &)
 wait
@@ -41,7 +41,7 @@ case "$PRESSED_KEY" in
 KEY_VOLUMEUP)
 sleep 0.2
 echo ""
-printf "Your choice is ${GREEN}%d GB${RESET}\n" "$COUNTER"
+printf "Your choice is ${GREEN}%s GB${RESET}\n" "$COUNTER"
 echo ""
 printf "Confirm by pressing ${YELLOW}VOL_UP${RESET}\n"
 printf "Abort by pressing ${YELLOW}VOL_DOWN${RESET}\n"
