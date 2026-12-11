@@ -52,11 +52,11 @@ PRESSED_KEY=$(echo "$EVENT" | awk 'NR==1 {print $3; exit}')
 
 if [ "$PRESSED_KEY" = "KEY_VOLUMEUP" ]; then
 
-echo "${GREEN}CONFIRMED${RESET}\n"
+printf "${GREEN}CONFIRMED${RESET}\n"
 echo "Setting desired zram size..."
 echo ""
 echo "$COUNTER" > "$MODDIR/desired_zram_size_GB.txt"
-echo "${GREEN}New size set${RESET}\n"
+printf "${GREEN}New size set${RESET}\n"
 echo "Reboot to apply new zram size"
 
 break
