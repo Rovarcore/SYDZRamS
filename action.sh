@@ -9,6 +9,11 @@ MODDIR=${0%/*}
 SESSION=1
 COUNTER=0
 
+GREEN='\033[1;32m'
+YELLOW='\033[1;33m'
+RED='\033[1;31m'
+RESET='\033[0m'
+
 TRUNC_MEM=$(awk '/^MemTotal:/ {printf "%d", $2 / 1048576; exit}' /proc/meminfo)
 
 while [ "$SESSION" != "0" ];
@@ -16,15 +21,16 @@ do
 
 clear
 
-echo "   §§§§§  SYDZram: Set Your Desired Zram  §§§§§"
+echo " §§§§§  SYDZramS: Set Your Desired Zram  §§§§§"
 echo ""
-echo "                      MENU"
-echo "Press VOL_UP to confirm selection"
-echo "Press VOL_DOWN to increase amount by 0.5 GB"
+echo "                     MENU"
+echo ""
+printf "Press ${YELLOW}VOL_UP${RESET} to confirm selection\n"
+printf "Press ${YELLOW}VOL_DOWN${RESET} to increase amount by 0.5 GB\n"
 echo ""
 echo "Which is the size you want to assign to zram?"
 echo ""
-echo "Actual choice = $COUNTER GB"
+printf "Actual choice = ${GREEN}%d GB${RESET}\n" "$COUNTER"
 
 EVENT=$(timeout 20s getevent -qlc 1 &)
 wait
@@ -35,10 +41,10 @@ case "$PRESSED_KEY" in
 KEY_VOLUMEUP)
 sleep 0.2
 echo ""
-echo "Your choice is $COUNTER GB"
+printf "Your choice is ${GREEN}%d GB${RESET}\n" "$COUNTER"
 echo ""
-echo "Confirm by pressing VOL_UP"
-echo "Abort by pressing VOL_DOWN"
+printf "Confirm by pressing ${YELLOW}VOL_UP${RESET}\n"
+printf "Abort by pressing ${YELLOW}VOL_DOWN${RESET}\n"
 echo ""
 EVENT=$(timeout 20s getevent -qlc 1 &)
 wait
@@ -46,18 +52,19 @@ PRESSED_KEY=$(echo "$EVENT" | awk 'NR==1 {print $3; exit}')
 
 if [ "$PRESSED_KEY" = "KEY_VOLUMEUP" ]; then
 
-echo "CONFIRMED"
-echo "Setting desired zram size"
+echo "${GREEN}CONFIRMED${RESET}\n"
+echo "Setting desired zram size..."
 echo ""
 echo "$COUNTER" > "$MODDIR/desired_zram_size_GB.txt"
-echo "New size set"
+echo "${GREEN}New size set${RESET}\n"
 echo "Reboot to apply new zram size"
 
 break
 
 fi
 
-echo "ABORTED"
+printf "${RED}Aborted${RESET}\n"
+
 break
 
 ;;
