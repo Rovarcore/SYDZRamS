@@ -26,6 +26,8 @@ It should work on other devices too, as long as they use `/dev/block/zram0` as s
 - Capped to the device's total RAM
 - Size `0` disables Zram
 
+![Screenshot of module's interactive menu](assets/SYDZramS_cut.jpg)
+
 ---
 
 ## Requirements
