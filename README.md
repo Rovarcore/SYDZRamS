@@ -36,7 +36,6 @@ It should work on other devices too, as long as they use `/dev/block/zram0` as s
 - Magisk v28.0 or newer (needed for the module action button)
 - KernelSU / APatch should work too, not tested
 - Kernel with Zram support (`/dev/block/zram0`)
-- `bc` available on the system (Magisk busybox or ROM)
 
 ---
 
@@ -123,7 +122,7 @@ Logs:
 | Problem | Likely cause |
 |---|---|
 | No action button | Magisk older than v28 or you have to do the first reboot aftermodule installation |
-| Size not applied | `bc` missing, or the ROM sets Zram again after the module |
+| Size not applied | `awk` missing from your magisk's busybox, or the ROM sets Zram again after the module |
 | No `zram0` | No Zram support in the kernel, or a different device name |
 
 ---
@@ -133,6 +132,7 @@ Logs:
 | Device | Status |
 |---|---|
 | Oukitel WP6 | Tested |
+| Huawei P8 Lite 2015 | Tested |
 | Other devices with `/dev/block/zram0` | Should work, not tested |
 
 Tried it on a different device? Feel free to open an issue and let me know if it works, so I can add it to the list.

@@ -2,6 +2,8 @@
 
 #See the LICENSE file for license terms.
 
+BB=/data/adb/magisk/busybox
+
 exec 2>>/data/local/tmp/SYDZramS-service.log
 set -x
 
@@ -16,7 +18,7 @@ DESZRAM_FILE="$MODDIR/desired_zram_size_GB.txt"
 if [ -f "$DESZRAM_FILE" ] && [ "$(cat $DESZRAM_FILE)" != "" ]; then
 
 DESIRED_SIZE_IN_GB=$(cat $MODDIR/desired_zram_size_GB.txt)
-NEW_SIZE=$(echo "scale=0; ($DESIRED_SIZE_IN_GB  * 1073741824) / 1" | bc)
+NEW_SIZE=$("$BB" awk -v g="$DESIRED_SIZE_IN_GB" 'BEGIN { printf "%.0f", int(g * 1073741824) }')
 
 
 

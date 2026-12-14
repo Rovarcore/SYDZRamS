@@ -5,6 +5,7 @@
 exec 2>>/data/local/tmp/SYDZramS-action.log
 set -x
 
+BB=/data/adb/magisk/busybox
 MODDIR=${0%/*}
 SESSION=1
 COUNTER=0
@@ -14,7 +15,7 @@ YELLOW='\033[1;33m'
 RED='\033[1;31m'
 RESET='\033[0m'
 
-TRUNC_MEM=$(awk '/^MemTotal:/ {printf "%d", $2 / 1048576; exit}' /proc/meminfo)
+TRUNC_MEM=$("$BB" awk '/^MemTotal:/ {printf "%d", $2 / 1048576; exit}' /proc/meminfo)
 
 while [ "$SESSION" != "0" ];
 do
@@ -34,7 +35,7 @@ printf "Actual choice = ${GREEN}%s GB${RESET}\n" "$COUNTER"
 
 EVENT=$(timeout 20s getevent -qlc 1 &)
 wait
-PRESSED_KEY=$(echo "$EVENT" | awk 'NR==1 {print $3; exit}')
+PRESSED_KEY=$(echo "$EVENT" | "$BB" awk 'NR==1 {print $3; exit}')
 
 case "$PRESSED_KEY" in
 
@@ -48,7 +49,7 @@ printf "Abort by pressing ${YELLOW}VOL_DOWN${RESET}\n"
 echo ""
 EVENT=$(timeout 20s getevent -qlc 1 &)
 wait
-PRESSED_KEY=$(echo "$EVENT" | awk 'NR==1 {print $3; exit}')
+PRESSED_KEY=$(echo "$EVENT" | "$BB" awk 'NR==1 {print $3; exit}')
 
 if [ "$PRESSED_KEY" = "KEY_VOLUMEUP" ]; then
 
@@ -70,7 +71,7 @@ break
 ;;
 
 KEY_VOLUMEDOWN)
-COUNTER=$(echo "scale=1; ($COUNTER + 0.5)/1" | bc)
+COUNTER=$("$BB" awk -v c="$COUNTER" 'BEGIN { printf "%.1f", c + 0.5 }')
 ;;
 
 "")
@@ -82,7 +83,7 @@ break
 ;;
 esac
 
-if [ $(echo "$COUNTER > $TRUNC_MEM" | bc) -eq 1 ]; then
+if "$BB" awk -v c="$COUNTER" -v m="$TRUNC_MEM" 'BEGIN { exit !(c > m) }'; then
 COUNTER=0
 fi
 
